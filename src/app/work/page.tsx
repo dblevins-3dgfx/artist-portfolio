@@ -12,6 +12,8 @@ import { getWorks } from "@/lib/works";
 export const metadata: Metadata = {
   title: "Work",
   description: "A catalog of original paintings.",
+  // Also tells search engines that /work/?q=… series links are the same page (#149).
+  alternates: { canonical: "/work/" },
 };
 
 export default function WorkPage() {
