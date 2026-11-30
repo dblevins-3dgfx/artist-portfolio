@@ -14,7 +14,7 @@ export default function NotFound() {
       <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
         The painting or page may have been renamed. The catalog is the sure way back.
       </p>
-      <Link href="/work" className={cn(buttonVariants(), "mt-8 inline-flex h-11 px-4")}>
+      <Link href="/work/" className={cn(buttonVariants(), "mt-8 inline-flex h-11 px-4")}>
         Browse the work
       </Link>
     </div>

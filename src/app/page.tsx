@@ -32,16 +32,19 @@ export default async function HomePage() {
             {site.tagline}
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <Link href="/work" className={cn(buttonVariants(), "inline-flex h-11 px-4")}>
+            <Link href="/work/" className={cn(buttonVariants(), "inline-flex h-11 px-4")}>
               Browse the work
             </Link>
-            <Link href="/about" className={cn(buttonVariants({ variant: "outline" }), "inline-flex h-11 bg-card px-4")}>
+            <Link
+              href="/about/"
+              className={cn(buttonVariants({ variant: "outline" }), "inline-flex h-11 bg-card px-4")}
+            >
               About the studio
             </Link>
           </div>
         </div>
         {lead ? (
-          <Link href={`/work/${lead.slug}`} className="group block">
+          <Link href={`/work/${lead.slug}/`} className="group block">
             <Image
               src={lead.image}
               alt={workAlt(lead)}
@@ -67,7 +70,7 @@ export default async function HomePage() {
         <section className="mx-auto max-w-6xl px-5 pb-4">
           <div className="flex items-end justify-between gap-4 border-t border-border pt-10">
             <h2 className="font-heading text-3xl italic">Selected paintings</h2>
-            <Link href="/work" className="text-sm underline-offset-4 hover:underline">
+            <Link href="/work/" className="text-sm underline-offset-4 hover:underline">
               All work
             </Link>
           </div>

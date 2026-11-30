@@ -10,7 +10,7 @@ import type { CatalogWork } from "@/lib/types";
 
 export function WorkCard({ work }: { work: CatalogWork }) {
   return (
-    <Link href={`/work/${work.slug}`} className="group mb-10 block break-inside-avoid">
+    <Link href={`/work/${work.slug}/`} className="group mb-10 block break-inside-avoid">
       <Image
         src={work.image}
         alt={workAlt(work)}
