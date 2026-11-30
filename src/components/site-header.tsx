@@ -15,13 +15,14 @@ import { site } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 const links = [
-  { href: "/work", label: "Work" },
-  { href: "/about", label: "About" },
+  { href: "/work/", label: "Work" },
+  { href: "/about/", label: "About" },
 ];
 
 function NavLink({ href, label, onNavigate }: { href: string; label: string; onNavigate?: boolean }) {
   const pathname = usePathname();
-  const active = pathname === href || pathname.startsWith(`${href}/`);
+  const base = href.replace(/\/$/, "");
+  const active = pathname === base || pathname.startsWith(`${base}/`);
   const className = cn(
     "text-sm tracking-wide",
     active ? "text-foreground" : "text-muted-foreground hover:text-foreground",

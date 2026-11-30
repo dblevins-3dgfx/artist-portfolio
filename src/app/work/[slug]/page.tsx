@@ -61,25 +61,25 @@ export default async function WorkDetailPage({ params }: { params: Promise<{ slu
   // (see lib/related.ts).
   const others = relatedWorks(getWorks(), work);
   const { previous, next, subject } = neighbours(getWorks(), work.slug);
-  const previousHref = previous ? `/work/${previous.slug}` : undefined;
-  const nextHref = next ? `/work/${next.slug}` : undefined;
+  const previousHref = previous ? `/work/${previous.slug}/` : undefined;
+  const nextHref = next ? `/work/${next.slug}/` : undefined;
 
   return (
     <div className="mx-auto max-w-6xl px-5 py-10 lg:py-14">
       <JsonLd data={artworkJsonLd(work, site)} />
       <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 text-sm text-muted-foreground">
-        <Link href="/work" className="underline-offset-4 hover:underline">
+        <Link href="/work/" className="underline-offset-4 hover:underline">
           The work
         </Link>
         {previous && next ? (
           // rel="prev"/"next" tells browsers and search engines these pages
           // form a sequence. The arrow keys do the same as these two links.
           <nav aria-label={subject ? `${subjectLabel(subject)} paintings` : "Paintings"} className="flex gap-5">
-            <Link href={`/work/${previous.slug}`} rel="prev" className="underline-offset-4 hover:underline">
+            <Link href={`/work/${previous.slug}/`} rel="prev" className="underline-offset-4 hover:underline">
               <span aria-hidden="true">← </span>
               Previous<span className="sr-only">: {previous.title}</span>
             </Link>
-            <Link href={`/work/${next.slug}`} rel="next" className="underline-offset-4 hover:underline">
+            <Link href={`/work/${next.slug}/`} rel="next" className="underline-offset-4 hover:underline">
               Next<span className="sr-only">: {next.title}</span>
               <span aria-hidden="true"> →</span>
             </Link>
@@ -116,7 +116,7 @@ export default async function WorkDetailPage({ params }: { params: Promise<{ slu
             <p className="mt-2 text-sm text-muted-foreground">
               Part of {needsThe(work.series) ? "the " : ""}
               <Link
-                href={`/work?q=${encodeURIComponent(work.series)}`}
+                href={`/work/?q=${encodeURIComponent(work.series)}`}
                 className="text-foreground underline underline-offset-4"
               >
                 {work.series}
@@ -148,7 +148,7 @@ export default async function WorkDetailPage({ params }: { params: Promise<{ slu
           <ul className="mt-4 flex flex-wrap gap-4">
             {others.map((entry) => (
               <li key={entry.slug}>
-                <Link href={`/work/${entry.slug}`} className="group flex flex-col">
+                <Link href={`/work/${entry.slug}/`} className="group flex flex-col">
                   <Image
                     src={entry.image}
                     alt={workAlt(entry)}

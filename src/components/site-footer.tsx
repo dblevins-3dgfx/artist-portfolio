@@ -5,8 +5,8 @@ import { emailIsPublic, site } from "@/lib/site";
 // site (#46): visitors have no use for it, and a link invites password
 // guessing. The artist opens it from a bookmark.
 const links = [
-  { href: "/work", label: "Work" },
-  { href: "/about", label: "About" },
+  { href: "/work/", label: "Work" },
+  { href: "/about/", label: "About" },
 ];
 
 export function SiteFooter() {
