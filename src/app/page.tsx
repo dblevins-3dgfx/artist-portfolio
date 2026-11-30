@@ -3,6 +3,7 @@
  * front-page.ts. `connection()` tells Next not to freeze this page at build
  * time, so the date is read when someone asks for the page.
  */
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { connection } from "next/server";
@@ -12,6 +13,10 @@ import { frontPageDateKey, selectFrontPage } from "@/lib/front-page";
 import { site, workAlt } from "@/lib/site";
 import { getWorks } from "@/lib/works";
 import { cn } from "@/lib/utils";
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
 
 export default async function HomePage() {
   await connection();

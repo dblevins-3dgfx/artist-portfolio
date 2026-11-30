@@ -18,6 +18,7 @@ const PORTRAIT = "/studio/thomasene.jpg";
 export const metadata: Metadata = {
   title: "About",
   description: `${site.artistName}. ${site.tagline}.`,
+  alternates: { canonical: "/about/" },
   // A shared About link shows the artist (#43), not the site-wide card.
   openGraph: {
     images: [{ url: PORTRAIT, width: 690, height: 862, alt: `Portrait of ${site.firstName}` }],
